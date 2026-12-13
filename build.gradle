@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.107'
 }
 group = 'dev.nimm'
-version = '0.1.0-alpha'
+version = '0.1.1-alpha'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
@@ -14,3 +14,32 @@ neoForge {
         nimm_essentials { sourceSet sourceSets.main }
     }
 }
+
+tasks.named('jar') { from('LICENSE') { into 'META-INF' } }
+
+// Standalone regression suite, using the same game libraries as the mod.
+def regression = tasks.register('travelRegression', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+    mainClass = 'dev.nimm.essentials.TravelRegression'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    workingDir = layout.buildDirectory.get().asFile
+    if (project.hasProperty('apiJars')) {
+        classpath += files(project.property('apiJars').split(File.pathSeparator))
+        args 'verify-apis'
+    }
+}
+tasks.named('check') { dependsOn regression }
+
+// Opt-in, isolated NeoForge test world. Test fixtures never enter the distributed JAR.
+if (project.hasProperty('travelGameTests')) {
+    sourceSets.main.java.srcDir 'src/gametest/java'
+    neoForge.runs {
+        travelTest {
+            server()
+            systemProperty 'neoforge.gameTestServer', 'true'
+            gameDirectory = file('build/travel-test')
+        }
+    }
+}
+tasks.named('jar') { exclude '**/TravelGameTest*.class' }

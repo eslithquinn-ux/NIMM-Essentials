@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="nimm_essentials"
-version="0.1.0-alpha"
+version="0.1.1-alpha"
 displayName="Nimm Essentials"
-description="Server-side multiplayer utilities."
+description="Server-only travel commands for multiplayer servers."
 [[dependencies.nimm_essentials]]
 modId="neoforge"
 type="required"
@@ -18,3 +18,11 @@ type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="BOTH"
+
+# Register the 5.4.140 capability lifetime fix before its provider.
+[[dependencies.nimm_essentials]]
+modId="luckperms"
+type="optional"
+versionRange="[0,)"
+ordering="BEFORE"
+side="SERVER"
