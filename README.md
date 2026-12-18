@@ -1,6 +1,16 @@
-# Nimm Essentials 0.1.1-alpha
+<div align="center">
 
-Travel commands for a dedicated **Minecraft 1.21.1** server running **NeoForge 21.1.265** and **Java 21**. Mod ID `nimm_essentials`, package `dev.nimm.essentials`, MIT license. This is a test build. Review [the verification record and staging checklist](docs/IMPLEMENTATION.md) before testing.
+# Nimm Essentials
+
+Set homes, share warps and handle teleport requests on a dedicated Minecraft server.
+
+`0.1.1-alpha` · `Minecraft 1.21.1` · `NeoForge 21.1.265` · `Java 21`
+
+[**Install**](#install-on-a-test-server) · [**Player commands**](#player-commands) · [**Administration**](#administration) · [**LuckPerms**](#luckperms) · [**Configuration**](#configuration)
+
+</div>
+
+**Server only.** Players can use travel commands without installing Nimm Essentials. Review the [verification record and staging checklist](docs/IMPLEMENTATION.md) before testing this alpha.
 
 ## Install on a test server
 
@@ -94,6 +104,8 @@ The generated UTF-8 JSON file contains all default messages. Durations are in se
 - For rollback, stop the test server, remove the alpha JAR, and keep the world data and config together. Restore the pre-test world backup if needed.
 
 ## Build and verification
+
+**Mod ID** `nimm_essentials` · **Package** `dev.nimm.essentials` · **License** MIT
 
 Run `gradle build --no-daemon` with Java 21 and Gradle 8.12. The existing GitHub Actions workflow runs that command and uploads `build/libs/*.jar`. The build includes the standalone regression suite. Run `gradle -PtravelGameTests runTravelTest` separately for a disposable NeoForge GameTest with simulated players. It runs under `build/travel-test`. Use `gradle clean` before a fresh test cycle.
 
