@@ -30,7 +30,7 @@ On respawn, LuckPerms copies a cache bound to the old player and invalidates the
 
 The bridge uses the public `UserCapability.CAPABILITY` field and version-specific implementation methods including `ApiUser.cast` and `UserCapabilityImpl.initialise`. These methods were inspected in the test JAR. They are outside the stable LuckPerms API. [Upstream removed the capability](https://github.com/LuckPerms/LuckPerms/commit/b18717edefabae99a8aa75ee5f49cda2e2ee823c) in later code. The tested 5.4.140 JAR SHA-256 was `6b8097a7e1a27d870d3d472d00079fa958271db16b9433369dce6c7f62530b19`.
 
-The regression uses embedded connections and runs the installed `luckperms:user_login` configuration task before `PlayerList.placeNewPlayer`. It checks four player sessions, transient grants, explicit denial, isolation, a same-UUID reconnect and a replacement player whose game mode changes after respawn. The test-only configuration task wait is bounded to ten seconds. Follow the [build instructions](../README.md#build-and-verification) to repeat with LuckPerms alone.
+The regression uses embedded connections and runs the installed `luckperms:user_login` configuration task before `PlayerList.placeNewPlayer`. It checks four player sessions, transient grants, explicit denial, isolation, a same-UUID reconnect and a replacement player whose game mode changes after respawn. The test-only configuration task wait is bounded to ten seconds. Follow the [build instructions](../TECHNICAL.md#build-and-verification) to repeat with LuckPerms alone.
 
 ## Limitations and safeguards
 
@@ -51,4 +51,4 @@ The regression uses embedded connections and runs the installed `luckperms:user_
 6. Exercise real party trust and OPAC permissions, including revocation mid-warmup. Test borders, void, slabs, liquids, fire, custom hazards, blocked headroom, cold chunks and failed generation. Compare ticket counts after cancellation, timeout, logout, reload and restart.
 7. Restart after edits, validate data by UUID and test backup recovery using copies. Check corrupt-primary-and-backup failure and read-only storage. Test at least 50 real concurrent players under normal and burst travel. Record TPS, tick latency, heap and chunk generation before approving deployment.
 
-See the [README](../README.md) for installation, permissions, settings and rollback.
+See the [technical notes](../TECHNICAL.md) for installation, permissions, settings and rollback.
