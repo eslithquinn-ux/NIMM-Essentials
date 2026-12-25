@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/main/resources/nimm_essentials_icon.png" alt="Nimm Essentials icon" width="128">
+</p>
+
 # Nimm Essentials
 
 Homes, warps, teleport requests, `/back` and random teleport for your server.

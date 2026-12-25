@@ -2,6 +2,7 @@ modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT"
 [[mods]]
+logoFile="nimm_essentials_icon.png"
 modId="nimm_essentials"
 version="0.1.1-alpha"
 displayName="Nimm Essentials"
